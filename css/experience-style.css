@@ -1,0 +1,139 @@
+.experience-header {
+    height: auto;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    font-family: raleway;
+    color: whitesmoke;
+    padding: 10px;
+    padding-bottom: 30px;
+    padding-top: 60px;
+    font-weight: 900;
+}
+
+.header-caption {
+    opacity: 0.8;
+    display: block;
+    font-size: 20px;
+    font-family: raleway;
+    padding: 8px;
+    padding-top: 15px;
+    color: whitesmoke;
+    font-weight: 400;
+}
+
+.experience-content {
+    padding: 40px 20px;
+}
+
+.experience-card {
+    background: #191919;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.experience-info {
+    width: 100%;
+}
+
+.experience-company {
+    margin-bottom: 25px;
+}
+
+.company-details {
+    flex: 1;
+}
+
+.company-details h3 {
+    font-size: 28px;
+    font-family: poppins;
+    color: #c70039;
+    margin-bottom: 5px;
+}
+
+.duration, .location {
+    display: block;
+    font-family: poppins;
+    color: #ffffff99;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.duration i, .location i {
+    margin-right: 8px;
+    color: #c70039;
+}
+
+.experience-role {
+    margin-top: 20px;
+}
+
+.experience-role h4 {
+    font-size: 22px;
+    color: whitesmoke;
+    font-family: poppins;
+    margin-bottom: 15px;
+}
+
+.experience-description {
+    color: #ffffffcc;
+    font-family: poppins;
+    line-height: 1.6;
+}
+
+.experience-description ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.experience-description li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.experience-description li:before {
+    content: "•";
+    color: #c70039;
+    position: absolute;
+    left: 0;
+}
+
+.tech-stack {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech-tag {
+    background: rgba(199, 0, 57, 0.1);
+    color: #c70039;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-family: poppins;
+    border: 1px solid #c70039;
+}
+
+/* Responsive Design */
+@media only screen and (max-width: 768px) {
+    .company-details h3 {
+        font-size: 24px;
+    }
+
+    .experience-role h4 {
+        font-size: 20px;
+    }
+
+    .experience-card {
+        padding: 20px;
+        margin: 15px auto;
+    }
+}
