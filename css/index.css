@@ -824,6 +824,7 @@ padding-bottom: 40px;
 .portfolio-text p{
     font-size: 16px;
     opacity: .8;
+    color: whitesmoke;
     font-family: poppins;
     font-weight: 200;
     padding: 20px;
@@ -893,7 +894,7 @@ padding-bottom: 40px;
     position: absolute;
     z-index: 2;
 }
-#projects-content{
+#portfolio-content{
     width: 100%;
     display: flex;
     height: auto;
@@ -901,7 +902,7 @@ padding-bottom: 40px;
     justify-content: center;
     overflow: hidden;
 }
-#projects{
+#portfolio{
     display: none;
     height: auto;
     overflow-x: hidden;
@@ -954,7 +955,7 @@ padding-bottom: 40px;
     transition:  scale .4s ease;
 }
 
-#experience{
+#blog{
     background: #101010;
     display: none;
     color:whitesmoke;
@@ -1235,89 +1236,6 @@ form button:hover{
     font-size: 18px;
     font-weight: 400;
     opacity: 1;
-}
-
-/* Certifications Section */
-#certifications {
-    background-color: var(--bg);
-    padding: 60px 20px;
-    color: whitesmoke;
-}
-
-.certifications-header {
-    text-align: center;
-    font-size: 45px;
-    font-family: raleway;
-    font-weight: 900;
-    padding-bottom: 20px;
-}
-
-.certifications-content {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    padding: 40px 0;
-}
-
-.certification {
-    background: var(--surface);
-    padding: 30px;
-    border-radius: var(--radius);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
-}
-
-.certification h3 {
-    color: var(--accent);
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.certification .period {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 15px;
-}
-
-.certification p {
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.achievements {
-    background: var(--surface);
-    padding: 30px;
-    border-radius: var(--radius);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
-}
-
-.achievements h3 {
-    color: var(--accent);
-    font-size: 24px;
-    margin-bottom: 20px;
-}
-
-.achievements ul {
-    list-style: none;
-    padding: 0;
-}
-
-.achievements li {
-    position: relative;
-    padding-left: 24px;
-    margin-bottom: 15px;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-.achievements li:before {
-    content: "•";
-    color: var(--accent);
-    font-weight: bold;
-    position: absolute;
-    left: 0;
 }
 .color-changer{
     height: auto;
