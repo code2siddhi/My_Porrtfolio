@@ -201,20 +201,29 @@ $(function(){
    }
    function cursorhover(e){
     gsap.to( $cursor,{
-     scale:1.4,
-     opacity:1
+     scale:1.6,
+     opacity:1,
+     backgroundColor: 'rgba(199, 0, 57, 0.2)',
+     borderColor: '#c70039',
+     boxShadow: '0 0 15px rgba(199, 0, 57, 0.5)'
     })
-    
   }
   function cursor(e){
     gsap.to( $cursor, {
      scale:1,
-     opacity:.6
+     opacity:.6,
+     backgroundColor: 'rgba(255, 255, 255, 0.08)',
+     borderColor: 'whitesmoke',
+     boxShadow: '0 0 15px rgba(255, 255, 255, 0.15)'
     }) 
   }
   $(window).on('mousemove',cursormover);
   $('.menubar').hover(cursorhover,cursor);
   $('a').hover(cursorhover,cursor);
+  $('button').hover(cursorhover,cursor);
   $('.navigation-close').hover(cursorhover,cursor);
-
+  $('.portfolio').hover(cursorhover,cursor);
+  $('.experience-card').hover(cursorhover,cursor);
+  $('.skill-card').hover(cursorhover,cursor);
+  $('.contact-form input, .contact-form textarea').hover(cursorhover,cursor);
 })
