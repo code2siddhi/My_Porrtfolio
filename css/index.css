@@ -1494,7 +1494,7 @@ For devices with smaller width like mobile phone
         border-radius: 10%;
     }
     .service{
-        height:320px;
+        min-height:320px;
         width:90%;
         margin: 1.5%;
         background-color: #191919;
@@ -1505,6 +1505,7 @@ For devices with smaller width like mobile phone
         z-index: 2;
         border-radius: 10px;
         overflow: hidden;
+        padding-bottom: 25px;
     }
     .service-img img{
         display: inline-block;
@@ -1962,11 +1963,13 @@ for tabs and large phones
     
     }
     .service{
+        min-height:380px;
         height:auto;
         width:45%;
         margin: 2%;
         background-color: #191919;
         display: inline-block;
+        vertical-align: top;
         box-shadow:0px 0px 25px rgb(0,0,0,.1);
         position: relative;
         text-align: center;
@@ -1974,6 +1977,7 @@ for tabs and large phones
         border-radius: 10px;
         padding: 10px;
         overflow: hidden;
+        padding-bottom: 25px;
     }
     .service-description h2{
         padding: 10px;
@@ -2328,12 +2332,13 @@ for tabs and large phones
     
     }
     .service{
-        height:400px;
+        min-height:400px;
         width:28%;
         margin: 1.5%;
         padding: 10px;
         background-color: #191919;
         display: inline-block;
+        vertical-align: top;
         box-shadow:0px 0px 25px rgb(0,0,0,.05);
         position: relative;
         text-align: center;
@@ -2341,6 +2346,7 @@ for tabs and large phones
         border-radius: 10px;
         overflow: hidden;
         animation: opacity 1.4s ease ;
+        padding-bottom: 25px;
     }
     .service-img{
         text-align: center;
@@ -2757,4 +2763,263 @@ for tabs and large phones
     background: rgba(35, 35, 35, 0.6) !important;
 }
 
+}
+
+/* ==========================================================================
+   Advanced Interaction Styles
+   ========================================================================== */
+
+/* Scroll Progress Indicator Bar */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(95deg, #c70039, #ff3366);
+    box-shadow: 0 0 10px rgba(199, 0, 57, 0.6);
+    width: 0%;
+    z-index: 99999;
+    transition: width 0.1s ease-out;
+}
+
+/* Blinking terminal cursor for typewriter */
+.typed-cursor {
+    animation: blinkCursor 0.8s infinite;
+    color: #c70039;
+    font-weight: 900;
+    margin-left: 2px;
+    font-size: 28px;
+    vertical-align: middle;
+}
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Skills Category Filters */
+.skills-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.filter-btn {
+    background: rgba(25, 25, 25, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 10px 22px;
+    font-family: poppins;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    outline: none;
+}
+.filter-btn:hover, .filter-btn.active {
+    background: #c70039;
+    color: whitesmoke;
+    border-color: #c70039;
+    box-shadow: 0 5px 15px rgba(199, 0, 57, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Project Tech Badges */
+.project-tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+    padding: 0 20px;
+}
+.project-tech-badges span {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.6);
+    font-family: poppins;
+    font-size: 11px;
+    font-weight: 300;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+.portfolio:hover .project-tech-badges span {
+    background: rgba(199, 0, 57, 0.06);
+    border-color: rgba(199, 0, 57, 0.15);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Project Buttons Layout */
+.portfolio-text .button {
+    display: flex;
+    gap: 15px;
+    margin: 20px;
+    flex-wrap: wrap;
+}
+.portfolio-text .button a {
+    text-decoration: none;
+}
+.main-btn, .details-btn {
+    font-size: 15px;
+    font-family: poppins;
+    font-weight: 400;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 1.5px solid #c70039;
+    outline: none;
+}
+.main-btn {
+    background: #c70039;
+    color: whitesmoke;
+}
+.main-btn:hover {
+    background: transparent;
+    color: #c70039;
+    box-shadow: 0 0 15px rgba(199, 0, 57, 0.3);
+}
+.details-btn {
+    background: transparent;
+    color: whitesmoke;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.details-btn:hover {
+    border-color: whitesmoke;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Glassmorphic Project Details Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-box {
+    background: rgba(20, 20, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 950px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.modal-overlay.active .modal-box {
+    transform: translateY(0) scale(1);
+}
+.close-modal-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.close-modal-btn:hover {
+    color: #c70039;
+}
+.modal-content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr;
+    gap: 35px;
+    align-items: start;
+}
+.modal-image-panel img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+.modal-text-panel h2 {
+    font-family: poppins;
+    font-size: 28px;
+    font-weight: 500;
+    color: whitesmoke;
+    margin-bottom: 15px;
+}
+.modal-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.modal-tech-list span {
+    background: rgba(199, 0, 57, 0.1);
+    border: 1px solid rgba(199, 0, 57, 0.25);
+    color: #ff4d6d;
+    font-family: poppins;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.modal-text-panel p {
+    font-family: poppins;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+.modal-link-btn {
+    display: inline-block;
+    background: #c70039;
+    color: whitesmoke;
+    font-family: poppins;
+    font-size: 15px;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1.5px solid #c70039;
+    transition: all 0.4s ease;
+}
+.modal-link-btn:hover {
+    background: transparent;
+    color: #c70039;
+    box-shadow: 0 0 15px rgba(199, 0, 57, 0.35);
+}
+
+/* Modal Responsive Grid */
+@media only screen and (max-width: 768px) {
+    .modal-content-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .modal-box {
+        padding: 30px 20px;
+        width: 95%;
+    }
+    .modal-text-panel h2 {
+        font-size: 22px;
+    }
 }

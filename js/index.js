@@ -27,64 +27,147 @@ $(function(){
     });
    }); 
 
+// 1. Terminal Typing Tagline effect
 $(function(){
-    var TxtRotate = function(el, toRotate, period) {
-        this.toRotate = toRotate;
-        this.el = el;
-        this.loopNum = 0;
-        this.period = parseInt(period, 10) || 2000;
-        this.txt = '';
-        this.tick();
-        this.isDeleting = false;
-      };
-      
-      TxtRotate.prototype.tick = function() {
-        var i = this.loopNum % this.toRotate.length;
-        var fullTxt = this.toRotate[i];
-      
-        if (this.isDeleting) {
-          this.txt = fullTxt.substring(0, this.txt.length - 1);
+    const words = ["Full-Stack Web Developer.", "React & Next.js Expert.", "AI Integration Engineer.", "Software Developer."];
+    let partIndex = 0, wordIndex = 0, isDeleting = false, txt = '';
+    function type() {
+        const currentWord = words[wordIndex];
+        if (isDeleting) {
+            txt = currentWord.substring(0, txt.length - 1);
         } else {
-          this.txt = fullTxt.substring(0, this.txt.length + 1);
+            txt = currentWord.substring(0, txt.length + 1);
         }
-      
-        this.el.innerHTML = '<span class="wrap">'+this.txt+'</span>';
-      
-        var that = this;
-        var delta = 200 - Math.random() * 100;
-      
-        if (this.isDeleting) { delta /= 2; }
-      
-        if (!this.isDeleting && this.txt === fullTxt) {
-          delta = this.period;
-          this.isDeleting = true;
-        } else if (this.isDeleting && this.txt === '') {
-          this.isDeleting = false;
-          this.loopNum++;
-          delta = 100;
+        $('#typed-text').text(txt);
+        let typeSpeed = 100;
+        if (isDeleting) typeSpeed /= 2;
+        if (!isDeleting && txt === currentWord) {
+            typeSpeed = 1800; // Hold word
+            isDeleting = true;
+        } else if (isDeleting && txt === '') {
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            typeSpeed = 400; // Delay before next word
         }
-      
-        setTimeout(function() {
-          that.tick();
-        }, delta);
-      };
-      
-      window.onload = function() {
-        var elements = document.getElementsByClassName('txt-rotate');
-        for (var i=0; i<elements.length; i++) {
-          var toRotate = elements[i].getAttribute('data-rotate');
-          var period = elements[i].getAttribute('data-period');
-          if (toRotate) {
-            new TxtRotate(elements[i], JSON.parse(toRotate), period);
-          }
+        setTimeout(type, typeSpeed);
+    }
+    if ($('#typed-text').length) {
+        setTimeout(type, 1000);
+    }
+});
+
+// 2. Scroll Progress Bar
+$(window).on('scroll', function() {
+    const scrollTop = $(window).scrollTop();
+    const docHeight = $(document).height() - $(window).height();
+    if (docHeight > 0) {
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        $('.scroll-progress-bar').css('width', scrollPercent + '%');
+    } else {
+        $('.scroll-progress-bar').css('width', '0%');
+    }
+});
+
+// 3. Skills Category Filters
+$(function() {
+    $('.filter-btn').on('click', function() {
+        $('.filter-btn').removeClass('active');
+        $(this).addClass('active');
+        const filterValue = $(this).attr('data-filter');
+        
+        if (filterValue === 'all') {
+            $('.skill-card').each(function() {
+                gsap.to($(this), { scale: 1, opacity: 1, duration: 0.35, display: 'block', ease: 'power2.out' });
+            });
+        } else {
+            $('.skill-card').each(function() {
+                const cardCategory = $(this).attr('data-category');
+                if (cardCategory === filterValue) {
+                    gsap.to($(this), { scale: 1, opacity: 1, duration: 0.35, display: 'block', ease: 'power2.out' });
+                } else {
+                    gsap.to($(this), { scale: 0.8, opacity: 0, duration: 0.35, display: 'none', ease: 'power2.out' });
+                }
+            });
         }
-        // INJECT CSS
-        var css = document.createElement("style");
-        css.type = "text/css";
-        css.innerHTML = ".txt-rotate > .wrap { border-right: 0em solid #666 ; }";
-        document.body.appendChild(css);
-      };
-})
+    });
+});
+
+// 4. Project Case Study Details Modals
+$(function() {
+    const projectDetails = {
+        iui: {
+            title: "IUI Marketplace (Fertility OS)",
+            image: "images/iui_marketplace.png",
+            tech: ["Next.js", "React.js", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Prisma ORM"],
+            description: "An advanced, enterprise-grade healthcare marketplace dashboard built to coordinate patients, doctors, fertility clinics, and administrators.<br><br><strong>Key Features:</strong><br>• Scalable RESTful API engine with JWT token-based credentials and role-based permissions.<br>• Secure calendar scheduling, appointments management, patient onboarding, and CRM features.<br>• Embedded chat assistants powered by OpenAI, Claude, and Gemini APIs.<br>• Seamless real-time analytics graphs and reporting screens.",
+            link: "https://iuiclinic.com"
+        },
+        devtown: {
+            title: "DevTown Learning Hub",
+            image: "images/devtown_hub.png",
+            tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Bcrypt"],
+            description: "A complete MERN stack learning platform that models popular systems like Udemy or Coursera.<br><br><strong>Key Features:</strong><br>• Fully interactive course browser, interactive enrollment workflows, and visual student dashboard progress trackers.<br>• Secure auth flow with bcrypt hashing, password salts, and session management via JSON Web Tokens.<br>• Clean schema definitions and query optimizations using Mongoose.",
+            link: "https://devtown-learing-hub.vercel.app/"
+        },
+        productivity: {
+            title: "AI Productivity Dashboard",
+            image: "images/portfolio-third.jpg",
+            tech: ["React.js", "JavaScript", "Tailwind CSS", "GSAP"],
+            description: "A responsive, modern task productivity dashboard centered on helping users stay focused.<br><br><strong>Key Features:</strong><br>• Smart schedule suggestions and auto-categorization of items.<br>• Beautiful chart widgets tracking daily check-ins and performance history.<br>• Interactive micro-animations using GSAP transitions.",
+            link: "https://code2siddhi.github.io/AI-Productivity-Assistant-Dashboard/"
+        },
+        cdr: {
+            title: "CDR Analytics Dashboard",
+            image: "images/portfolio-first.jpg",
+            tech: ["HTML5", "CSS3", "JavaScript", "React JS", "ChartJS"],
+            description: "A business dashboard for telecom operators to analyze large Call Detail Records datasets.<br><br><strong>Key Features:</strong><br>• Live graphs showing peak traffic hours, call drop rates, and carrier efficiency indices.<br>• Advanced filter options based on region, country code, and call duration.<br>• Fully responsive UI optimized for desktop monitors and field tablets.",
+            link: "https://cdr-analytics-dashboard.vercel.app/"
+        },
+        missile: {
+            title: "Voice Control Missile Launcher",
+            image: "images/portfolio-second.jpg",
+            tech: ["Arduino", "C++", "HC-05 Bluetooth", "Speech API"],
+            description: "An innovative hardware and software integration project utilizing microcontroller robotics.<br><br><strong>Key Features:</strong><br>• Custom built voice processing app that translates speech into direction commands (yaw, pitch, fire).<br>• Low latency wireless serial telemetry over Bluetooth.<br>• Arduino firmware utilizing servo motor mapping logic.",
+            link: "https://docs.google.com/document/d/1S9sP0GOtpmNRsNxtlKEkG4N7Zuk30uu5PTqu48FWHhU/edit?tab=t.0#heading=h.j8lhxt9xuyep"
+        },
+        quiz: {
+            title: "Quiz Game",
+            image: "images/portfolio-fourth.jpg",
+            tech: ["HTML5", "CSS3", "JavaScript", "React JS"],
+            description: "A lightweight, gamified quiz web app featuring smooth transitions and scoreboard lists.<br><br><strong>Key Features:</strong><br>• Engaging timer countdowns, dynamic progress bars, and score calculations.<br>• Audio feedback cues for correct/incorrect answers.<br>• High-score leaderboards saved in browser LocalStorage.",
+            link: "https://github.com/code2siddhi/Quiz-Challenge"
+        }
+    };
+
+    // Open Modal
+    $('.details-btn').on('click', function(e) {
+        e.preventDefault();
+        const projectId = $(this).attr('data-project');
+        const data = projectDetails[projectId];
+        if (data) {
+            $('#modal-title').text(data.title);
+            $('#modal-img').attr('src', data.image).attr('alt', data.title);
+            $('#modal-description').html(data.description);
+            $('#modal-project-link').attr('href', data.link);
+            
+            $('#modal-tech-list').empty();
+            data.tech.forEach(techName => {
+                $('#modal-tech-list').append(`<span>${techName}</span>`);
+            });
+            
+            $('#project-modal').addClass('active');
+            $('body').css('overflow', 'hidden');
+        }
+    });
+
+    // Close Modal
+    $('.close-modal-btn, .modal-overlay').on('click', function(e) {
+        if (e.target === this || $(this).hasClass('close-modal-btn')) {
+            $('#project-modal').removeClass('active');
+            $('body').css('overflow', 'auto');
+        }
+    });
+});
 $(function(){
 
     $('#about-link').on('click',function(){
